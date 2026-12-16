@@ -1,22 +1,34 @@
 {
   "users": [
     {
-      "id": "1",
-      "name": "Topper Skills",
-      "mobile": "9876543210",
-      "city": "Pune",
-      "password": "abcd",
-      "avatar": "https://img.magnific.com/premium-vector/male-face-avatar-icon-set-flat-design-social-media-profiles_1281173-3806.jpg?semt=ais_hybrid&w=740&q=80"
+      "id": 1,
+      "name": "Anil",
+      "age": 29,
+      "email": "anil@test.com"
     },
     {
-      "name": "omkar",
-      "mobile": "111",
-      "city": "pune",
-      "password": "abcd",
-      "avatar": "https://t4.ftcdn.net/jpg/09/61/69/75/360_F_961697523_EFd1m8P4tdcwB0TYvlQAagqKR1xHSuwk.jpg",
-      "id": "dg_hTm9xqXA"
+      "id": 2,
+      "name": "Sam",
+      "age": 34,
+      "email": "sam@test.com"
+    },
+    {
+      "id": 3,
+      "name": "Peter",
+      "age": 23,
+      "email": "peter@test.com"
+    },
+    {
+      "id": 4,
+      "name": "Bruce",
+      "age": 45,
+      "email": "bruce@test.com"
+    },
+    {
+      "id": 5,
+      "name": "Tony",
+      "age": 31,
+      "email": "tony@test.com"
     }
-  ],
-  "products": [],
-  "$schema": "./node_modules/json-server/schema.json"
+  ]
 }
