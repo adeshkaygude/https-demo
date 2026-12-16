@@ -1,16 +1,19 @@
-import React, { useEffect, useState} from "react";
+import React, { useEffect, useState } from "react";
 import Container from "@mui/material/Container";
 import Grid from "@mui/material/Grid";
 import Card from "@mui/material/Card";
 import Rating from "@mui/material/Rating";
+import axios from "axios";
 
 const ProductList = () => {
   const [data, setData] = useState([]);
 
   const loadData = async () => {
-    const response = await fetch("https://dummyjson.com/products");
-    const result = await response.json();
-    setData(result.products);
+    //use axios
+    // const response = await fetch("https://dummyjson.com/products");
+    const { data } = await axios.get("https://dummyjson.com/products");
+    // const result = await response.json();
+    setData(data.products);
   };
 
   useEffect(() => {

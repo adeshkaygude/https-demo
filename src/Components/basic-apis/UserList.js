@@ -4,6 +4,7 @@ import React, { useEffect, useState } from "react";
 const UserList = () => {
   const [data, setData] = useState();
   const loadData = async () => {
+    //use fetch
     const response = await fetch("https://dummyjson.com/users");
     const result = await response.json();
     setData(result.users);
