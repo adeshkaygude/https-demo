@@ -7,7 +7,16 @@ const ApiCallMain = () => {
   return (
     <div>
       <div>
-        <ul>
+        <ul
+          style={{
+            display: "flex ",
+            flexDirection: "row",
+            justifyContent: "end",
+            alignItems: "end",
+            gap: "50px",
+            margin: "10px",
+          }}
+        >
           <li>
             <NavLink to="/">List</NavLink>
           </li>
