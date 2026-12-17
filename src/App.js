@@ -1,11 +1,9 @@
-
-import ApiCallMain from "./Components/Practice-Api/ApiCallMain";
+import MainCategory from "./Components/User-api-task/MainCategory";
 
 function App() {
   return (
-    <div className="App">
-      <ApiCallMain/>
-   
+    <div>
+      <MainCategory />
     </div>
   );
 }
