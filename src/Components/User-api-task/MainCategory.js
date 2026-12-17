@@ -1,34 +1,32 @@
 import React from "react";
-import Container from "@mui/material/Container";
-import Box from "@mui/material/Box";
-import Grid from "@mui/material/Grid";
+import { Routes, Route } from "react-router";
 
-import { BrowserRouter, Routes, Route } from "react-router";
+import { Container, Grid, Box } from "@mui/material";
 
 import LeftCategory from "./LeftCategory";
-import RightCategerDetail from "./RightCategerDetail";
+import RightCategoryDetail from "./RightCategoryDetail";
 
 const MainCategory = () => {
   return (
-    <BrowserRouter>
-      <Container maxWidth="xl">
-        <Grid container spacing={2} sx={{ mt: 3 }}>
-          <Grid size={{ xs: 12, md: 3 }}>
-            <LeftCategory />
-          </Grid>
-
-          <Grid size={{ xs: 12, md: 9 }}>
-            <Box>
-              <Routes>
-                <Route path="/" element={<RightCategerDetail />} />
-
-                <Route path="/:category" element={<RightCategerDetail />} />
-              </Routes>
-            </Box>
-          </Grid>
+    <Container maxWidth="xl" sx={{ mt: 3 }}>
+      <Grid container spacing={2}>
+        {/* Left Side */}
+        <Grid size={{ xs: 12, md: 3 }}>
+          <LeftCategory />
         </Grid>
-      </Container>
-    </BrowserRouter>
+
+        {/* Right Side */}
+        <Grid size={{ xs: 12, md: 9 }}>
+          <Box>
+            <Routes>
+              <Route path="/" element={<RightCategoryDetail />} />
+
+              <Route path="/:category" element={<RightCategoryDetail />} />
+            </Routes>
+          </Box>
+        </Grid>
+      </Grid>
+    </Container>
   );
 };
 

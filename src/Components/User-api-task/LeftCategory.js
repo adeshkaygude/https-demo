@@ -5,30 +5,27 @@ import {
   Paper,
   Typography,
   List,
-  ListItem,
   ListItemButton,
   ListItemText,
 } from "@mui/material";
 
 const LeftCategory = () => {
-  const [product, setProduct] = useState([]);
+  const [category, setCategory] = useState([]);
 
   // Call API
   const getCategory = async () => {
-    const url = "https://fakestoreapi.com/products";
+    const response = await fetch(
+      "https://fakestoreapi.com/products/categories",
+    );
 
-    let response = await fetch(url);
-    response = await response.json();
+    const data = await response.json();
 
-    setProduct(response);
+    setCategory(data);
   };
 
   useEffect(() => {
     getCategory();
   }, []);
-
-  // Get unique categories
-  const categories = [...new Set(product.map((p) => p.category))];
 
   return (
     <Paper elevation={3} sx={{ p: 2 }}>
@@ -37,21 +34,31 @@ const LeftCategory = () => {
       </Typography>
 
       <List>
-        <ListItem disablePadding>
-          <ListItemButton component={NavLink} to="/">
-            <ListItemText primary="All Products" />
-          </ListItemButton>
-        </ListItem>
+        <ListItemButton
+          component={NavLink}
+          to="/"
+          sx={{
+            "&.active": {
+              backgroundColor: "#bbdefb",
+            },
+          }}
+        >
+          <ListItemText primary="All Products" />
+        </ListItemButton>
 
-        {categories.map((category) => (
-          <ListItem key={category} disablePadding>
-            <ListItemButton
-              component={NavLink}
-              to={`/${encodeURIComponent(category)}`}
-            >
-              <ListItemText primary={category} />
-            </ListItemButton>
-          </ListItem>
+        {category.map((c, index) => (
+          <ListItemButton
+            key={index}
+            component={NavLink}
+            to={`/${encodeURIComponent(c)}`}
+            sx={{
+              "&.active": {
+                backgroundColor: "#bbdefb",
+              },
+            }}
+          >
+            <ListItemText primary={c} />
+          </ListItemButton>
         ))}
       </List>
     </Paper>

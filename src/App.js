@@ -2,9 +2,9 @@ import MainCategory from "./Components/User-api-task/MainCategory";
 
 function App() {
   return (
-    <app>
+    <div>
       <MainCategory />
-    </app>
+    </div>
   );
 }
 
