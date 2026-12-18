@@ -5,6 +5,7 @@ import { Container, Grid, Box } from "@mui/material";
 
 import LeftCategory from "./LeftCategory";
 import RightCategoryDetail from "./RightCategoryDetail";
+import ProductDetail from "./ProductDetail";
 
 const MainCategory = () => {
   return (
@@ -22,6 +23,7 @@ const MainCategory = () => {
               <Route path="/" element={<RightCategoryDetail />} />
 
               <Route path="/:category" element={<RightCategoryDetail />} />
+              <Route path="/product/:product" element={<ProductDetail />} />
             </Routes>
           </Box>
         </Grid>

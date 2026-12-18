@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from "react";
-import { useParams } from "react-router";
+import { Link, useParams } from "react-router";
 
 import {
   Grid,
@@ -68,47 +68,78 @@ const RightCategoryDetail = () => {
               }}
             />
 
-            <CardContent sx={{ flexGrow: 1 }}>
-              {/* Product ID */}
-              <Typography variant="caption" color="text.secondary">
-                Product ID: {p.id}
-              </Typography>
-
-              {/* Product Title */}
-              <Typography variant="h6" fontWeight="bold" sx={{ mt: 1 }}>
-                {p.title}
-              </Typography>
-
-              {/* Price */}
-              <Typography variant="h6" color="primary" sx={{ mt: 1 }}>
-                Price: ${p.price}
-              </Typography>
-
-              {/* Category */}
-              <Typography variant="body2" sx={{ mt: 1 }}>
-                Category: {p.category}
-              </Typography>
-
-              {/* Description */}
-              <Typography
-                variant="body2"
-                color="text.secondary"
-                sx={{ mt: 1, lineHeight: 1.6 }}
+            <Link
+              to={`/product/${p.id}`}
+              style={{ textDecoration: "none", color: "inherit" }}
+            >
+              <CardContent
+                sx={{ flexGrow: 1 }}
+                style={{ textDecoration: "none" }}
               >
-                {p.description}
-              </Typography>
-
-              {/* Rating */}
-              <Box sx={{ mt: 2 }}>
-                <Typography variant="body2">Rating:</Typography>
-
-                <Rating value={p.rating?.rate || 0} precision={0.1} readOnly />
-
-                <Typography variant="caption" color="text.secondary">
-                  {p.rating?.rate} / 5 ({p.rating?.count} reviews)
+                {/* Product ID */}
+                <Typography
+                  variant="caption"
+                  color="text.secondary"
+                  style={{ textDecoration: "none" }}
+                >
+                  Product ID: {p.id}
                 </Typography>
-              </Box>
-            </CardContent>
+
+                {/* Product Title */}
+                <Typography
+                  variant="h6"
+                  fontWeight="bold"
+                  sx={{ mt: 1 }}
+                  style={{ textDecoration: "none" }}
+                >
+                  {p.title}
+                </Typography>
+
+                {/* Price */}
+                <Typography
+                  variant="h6"
+                  color="primary"
+                  sx={{ mt: 1 }}
+                  style={{ textDecoration: "none" }}
+                >
+                  Price: ${p.price}
+                </Typography>
+
+                {/* Category */}
+                <Typography
+                  variant="body2"
+                  sx={{ mt: 1 }}
+                  style={{ textDecoration: "none" }}
+                >
+                  Category: {p.category}
+                </Typography>
+
+                {/* Description */}
+                <Typography
+                  style={{ textDecoration: "none" }}
+                  variant="body2"
+                  color="text.secondary"
+                  sx={{ mt: 1, lineHeight: 1.6 }}
+                >
+                  {p.description}
+                </Typography>
+
+                {/* Rating */}
+                <Box sx={{ mt: 2 }}>
+                  <Typography variant="body2">Rating:</Typography>
+
+                  <Rating
+                    value={p.rating?.rate || 0}
+                    precision={0.1}
+                    readOnly
+                  />
+
+                  <Typography variant="caption" color="text.secondary">
+                    {p.rating?.rate} / 5 ({p.rating?.count} reviews)
+                  </Typography>
+                </Box>
+              </CardContent>
+            </Link>
           </Card>
         </Grid>
       ))}
