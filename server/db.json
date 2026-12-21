@@ -1,16 +1,22 @@
 {
   "users": [
     {
-      "id": "3",
-      "name": "Peter",
-      "age": 23,
-      "email": "peter@test.com"
+      "name": "vishnu",
+      "age": "26",
+      "email": "vishnu",
+      "id": "8ZfYcRIO-Y8"
     },
     {
-      "name": "omkar ",
-      "email": "omkar",
-      "age": "9999999",
-      "id": "4ggDWppgNQU"
+      "name": "shantanu",
+      "email": "shantanu",
+      "age": "22",
+      "id": "2zusQ0qB2Sk"
+    },
+    {
+      "name": "trew",
+      "age": "22",
+      "email": "main ",
+      "id": "kN2JlTnvKts"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"

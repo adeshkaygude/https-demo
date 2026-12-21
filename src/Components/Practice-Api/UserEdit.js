@@ -3,48 +3,72 @@ import { useParams } from "react-router";
 
 const UserEdit = () => {
   const { id } = useParams();
+  const url = "http://localhost:8080/users/" + id;
+
   const [name, setName] = useState("");
   const [age, setAge] = useState("");
   const [email, setEmail] = useState("");
-  useEffect(() => {}, []);
 
-  const getUserData = async () => {
-    const url = "http://localhost:8080/users/" + id;
-    let response = await fetch(url);
+  useEffect(() => {
+    const getUserData = async () => {
+      let response = await fetch(url);
+      response = await response.json();
+
+      setName(response.name);
+      setAge(response.age);
+      setEmail(response.email);
+    };
+    getUserData();
+  }, [url]);
+
+  const updateUserData = async () => {
+    let response = await fetch(url, {
+      method: "PUT",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({ name, age, email }),
+    });
+
     response = await response.json();
-    setName(response.name);
-    setAge(response.age);
-    setEmail(response.email);
-    console.log(url);
+
+    if (response) {
+      alert("User data updated");
+    }
   };
+
   return (
     <div>
-      <h3>Edit User </h3>
+      <h3>Edit User</h3>
+
       <input
         type="text"
-        placeholder="enter name "
+        placeholder="enter name"
         value={name}
         onChange={(event) => setName(event.target.value)}
       />
       <br />
       <br />
+
       <input
         type="text"
-        placeholder="enter age "
+        placeholder="enter age"
         value={age}
         onChange={(event) => setAge(event.target.value)}
       />
       <br />
       <br />
+
       <input
         type="text"
-        placeholder="enter email "
+        placeholder="enter email"
         value={email}
         onChange={(event) => setEmail(event.target.value)}
       />
       <br />
       <br />
-      <button onClick={createUser}>Update User</button>
+
+      <button onClick={updateUserData}>Update User</button>
     </div>
   );
 };
