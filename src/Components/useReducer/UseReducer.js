@@ -1,11 +1,11 @@
-import React, { useReducer, useRef } from "react";
+import React, { useReducer } from "react";
 
 // सुरुवातीला सर्व input fields रिकामे ठेवले आहेत.
 // हा object आपली initial state आहे.
 const emptyData = {
   name: "",
   password: "",
-  email: "",
+  email: "",  
   city: "",
   address: "",
 };
