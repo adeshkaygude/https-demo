@@ -12,11 +12,11 @@ const Root = () => {
   return (
     <div>
       <h3>Root element </h3>
-      <CounterContext value={{ count, increment, decrement, reset }}>
+      <CounterContext.Provider value={{ count, increment, decrement, reset }}>
         <A />
         <B />
         <C />
-      </CounterContext>
+      </CounterContext.Provider>
     </div>
   );
 };
