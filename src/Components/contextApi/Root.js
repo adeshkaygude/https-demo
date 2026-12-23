@@ -1,18 +1,35 @@
-import React, { useState } from "react";
 import { CounterContext } from "./CounterContext";
 import A from "./A";
 import C from "./C";
 import B from "./B";
-
+import { useReducer } from "react";
+const initialState = {
+  count: 0,
+};
+const reducer = (state, action) => {
+  switch (action.type) {
+    case "INCREMENT":
+      return {
+        count: state.count + action.value,
+      };
+    case "DECREMENT":
+      return {
+        count: state.count - action.value,
+      };
+    case "RESET":
+      return {
+        count: (state.count = action.value),
+      };
+    default:
+      return state;
+  }
+};
 const Root = () => {
-  const [count, setCount] = useState(0);
-  const increment = (value = 1) => setCount(count + value);
-  const decrement = (value = 1) => setCount(count - value);
-  const reset = (value = 0) => setCount(0);
+  const [state, dispatch] = useReducer(reducer, initialState);
   return (
     <div>
       <h3>Root element </h3>
-      <CounterContext.Provider value={{ count, increment, decrement, reset }}>
+      <CounterContext.Provider value={{ state, dispatch }}>
         <A />
         <B />
         <C />

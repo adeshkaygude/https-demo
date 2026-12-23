@@ -2,10 +2,10 @@ import React, { useContext } from "react";
 import { CounterContext } from "./CounterContext";
 
 const C = () => {
-  const { count } = useContext(CounterContext);
+  const { state } = useContext(CounterContext);
   return (
     <div>
-      <h3>count {count}</h3>
+      <h3>count {state.count}</h3>
     </div>
   );
 };

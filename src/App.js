@@ -3,10 +3,11 @@
 // import MainCategory from "./Components/User-api-task/MainCategory";
 // import MainCategory from "./Components/User-api-task/MainCategory";
 
-import CounterUseReducer from "./Components/useReducer/CounterUseReducer";
-import CountUsingInput from "./Components/useReducer/CountUsingInput";
-import InputMultipal from "./Components/useReducer/InputMultipal";
-import UseReducer from "./Components/useReducer/UseReducer";
+import Root from "./Components/contextApi/Root";
+// import CounterUseReducer from "./Components/useReducer/CounterUseReducer";
+// import CountUsingInput from "./Components/useReducer/CountUsingInput";
+// import InputMultipal from "./Components/useReducer/InputMultipal";
+// import UseReducer from "./Components/useReducer/UseReducer";
 
 function App() {
   return (
@@ -15,13 +16,14 @@ function App() {
       {/* <ApiCallMain /> */}
       {/* <Root /> */}
       {/* <MainCategory /> */}
-      <UseReducer />
+      {/* <UseReducer />
       <br />
       <CounterUseReducer />
       <br />
       <CountUsingInput />
       <br />
-      <InputMultipal />
+      <InputMultipal /> */}
+      <Root />
     </div>
   );
 }
