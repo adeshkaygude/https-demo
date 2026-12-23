@@ -4,6 +4,7 @@
 // import MainCategory from "./Components/User-api-task/MainCategory";
 
 import CounterUseReducer from "./Components/useReducer/CounterUseReducer";
+import CountUsingInput from "./Components/useReducer/CountUsingInput";
 import UseReducer from "./Components/useReducer/UseReducer";
 
 function App() {
@@ -16,6 +17,8 @@ function App() {
       <UseReducer />
       <br />
       <CounterUseReducer />
+      <br />
+      <CountUsingInput />
     </div>
   );
 }
