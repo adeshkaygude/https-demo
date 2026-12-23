@@ -5,6 +5,7 @@
 
 import CounterUseReducer from "./Components/useReducer/CounterUseReducer";
 import CountUsingInput from "./Components/useReducer/CountUsingInput";
+import InputMultipal from "./Components/useReducer/InputMultipal";
 import UseReducer from "./Components/useReducer/UseReducer";
 
 function App() {
@@ -19,6 +20,8 @@ function App() {
       <CounterUseReducer />
       <br />
       <CountUsingInput />
+      <br />
+      <InputMultipal />
     </div>
   );
 }
