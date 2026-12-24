@@ -3,7 +3,8 @@
 // import MainCategory from "./Components/User-api-task/MainCategory";
 // import MainCategory from "./Components/User-api-task/MainCategory";
 
-import Root from "./Components/contextApi/Root";
+// import Root from "./Components/contextApi/Root";
+import ProductMain from "./Components/ProductAddTask/ProductMain";
 // import CounterUseReducer from "./Components/useReducer/CounterUseReducer";
 // import CountUsingInput from "./Components/useReducer/CountUsingInput";
 // import InputMultipal from "./Components/useReducer/InputMultipal";
@@ -23,7 +24,8 @@ function App() {
       <CountUsingInput />
       <br />
       <InputMultipal /> */}
-      <Root />
+      {/* <Root /> */}
+      <ProductMain />
     </div>
   );
 }
