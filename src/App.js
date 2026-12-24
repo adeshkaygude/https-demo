@@ -4,7 +4,8 @@
 // import MainCategory from "./Components/User-api-task/MainCategory";
 
 // import Root from "./Components/contextApi/Root";
-import ProductMain from "./Components/ProductAddTask/ProductMain";
+// import ProductMain from "./Components/ProductAddTask/ProductMain";
+import ReduxDemo from "./Components/redux/ReduxDemo";
 // import CounterUseReducer from "./Components/useReducer/CounterUseReducer";
 // import CountUsingInput from "./Components/useReducer/CountUsingInput";
 // import InputMultipal from "./Components/useReducer/InputMultipal";
@@ -25,7 +26,8 @@ function App() {
       <br />
       <InputMultipal /> */}
       {/* <Root /> */}
-      <ProductMain />
+      {/* <ProductMain /> */}
+      <ReduxDemo />
     </div>
   );
 }
